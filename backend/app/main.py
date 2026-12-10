@@ -345,7 +345,12 @@ def shared_analysis(token: str):
     result = _result(s["analysis_id"], s["version"])
     latest = db.one("SELECT result FROM summaries WHERE analysis_id=? AND version=? ORDER BY created_at DESC LIMIT 1",
                     s["analysis_id"], s["version"])
-    return {"analysis": result, "summary": db.loads(latest["result"]) if latest else None}
+    # No accounts (out of scope), so the analysis id is the key to the owner API: never hand it to a link holder.
+    result["analysis_id"] = None
+    summary_out = db.loads(latest["result"]) if latest else None
+    if summary_out:
+        summary_out.pop("llm", None)
+    return {"analysis": result, "summary": summary_out}
 
 
 @app.get("/api/share/{token}/tracks")
