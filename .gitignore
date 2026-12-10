@@ -1,0 +1,14 @@
+# never commit: video, clips, landmarks from the third-party video, weights, secrets, runtime data
+data/
+*.mp4
+*.mov
+*.h5
+*.pt
+*.pth
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+frontend/dist/
+*.db
