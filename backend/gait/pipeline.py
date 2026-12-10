@@ -198,3 +198,27 @@ def _tracks(arrays, clean, speed, contact, cam, window, params) -> dict:
         "camera": {"dx": r(cam["A"][:, 0, 2], 2), "dy": r(cam["A"][:, 1, 2], 2),
                    "inliers": [int(i) for i in cam["inliers"]], "ok": [bool(o) for o in cam["ok"]]},
     }
+
+
+def contract(analysis: dict, analysis_id: str, version: int, clip_id: str | None, source: dict) -> dict:
+    """The brief's section 7.1 shape: its field names first, extra fields after."""
+    return {"analysis_id": analysis_id, "version": version, "clip_id": clip_id, "source": source, **analysis}
+
+
+def with_reviews(result: dict, reviews: list[dict]) -> dict:
+    """Apply the latest reviewer decision per cycle, then recount and re-check the minimum-cycles rule.
+    The stored version is never changed; this runs on every read."""
+    out = {**result, "cycles": [dict(c) for c in result["cycles"]]}
+    latest = {r["cycle_id"]: r for r in reviews}  # reviews come oldest first, so the last one wins
+    for c in out["cycles"]:
+        r = latest.get(c["cycle_id"])
+        if r:
+            c["review"] = {"decision": r["decision"], "reason": r["reason"], "by": r["by_name"], "at": r["at"]}
+    out["totals"] = totals(out["cycles"])
+    reasons = [r for r in result["verdict"]["reasons"] if r != "too_few_reliable_cycles"]
+    if out["cycles"] and out["totals"]["accepted"] < result["params"]["min_accepted_cycles"]:
+        reasons.append("too_few_reliable_cycles")
+    elif not out["cycles"] and "too_few_reliable_cycles" in result["verdict"]["reasons"]:
+        reasons.append("too_few_reliable_cycles")
+    out["verdict"] = {"status": "usable" if not reasons else "needs_clearer_recording", "reasons": reasons}
+    return out
