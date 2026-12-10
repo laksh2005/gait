@@ -56,8 +56,6 @@ export default function ReportView({ analysis: a, tracks, videoSrc, readOnly, su
         {!readOnly && <AskBox id={a.analysis_id} version={a.version} />}
       </section>
 
-      {children}
-
       <section className="enter">
         <h2>video</h2>
         <VideoOverlay ref={video} src={videoSrc} tracks={tracks} fps={fps} minLikelihood={a.params.min_likelihood} onFrame={setFrame} />
@@ -78,6 +76,8 @@ export default function ReportView({ analysis: a, tracks, videoSrc, readOnly, su
         </div>
         <CycleTable cycles={a.cycles} onSeek={seekTime} onReview={onReview} readOnly={readOnly} />
       </section>
+
+      {children}
 
       <section>
         <button onClick={() => setTech((t) => !t)} aria-expanded={tech}>{tech ? "Hide" : "Show"} technical detail</button>

@@ -24,7 +24,7 @@ h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
 h2 { font-size: 13px; margin: 0 0 10px; text-transform: lowercase; color: var(--dim); font-weight: 500; }
 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--ink); }
-.mono, code, td.num, .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
+.mono, code, td.num, .num { white-space: nowrap; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
 .dim { color: var(--dim); }
 small { font-size: 12px; }
 
