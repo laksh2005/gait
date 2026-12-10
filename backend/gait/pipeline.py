@@ -73,6 +73,8 @@ def run(rows: list[dict], frames, video: dict, params: Params) -> tuple[dict, di
     body_len_world = np.linalg.norm(world["tail_base"] - world["neck_base"], axis=1)
     body_len_img = np.linalg.norm(img_smooth["tail_base"] - img_smooth["neck_base"], axis=1)
     bl = float(np.nanmedian(body_len_world)) if w1 > w0 else float("nan")
+    if not bl > 1:  # neck and tail overlap: no body length to scale by, nothing can be measured
+        w1 = w0
     leg = np.nanmedian([np.linalg.norm(img_smooth[limb_point(l, "thai")] - img_smooth[paw(l)], axis=1)
                         for l in LIMBS if limb_point(l, "thai") in img_smooth], axis=0)
     side = np.zeros(n, bool)
