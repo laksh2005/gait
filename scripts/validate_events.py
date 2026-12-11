@@ -12,6 +12,7 @@ import sys
 from collections import defaultdict
 
 MAX_FRAMES = 5
+CODES = {"FL": "front_left", "FR": "front_right", "BL": "back_left", "BR": "back_right"}
 
 
 def detected_events(result: dict) -> dict:
@@ -32,7 +33,7 @@ def main(hand_path: str, result_path: str) -> None:
     rows = list(csv.DictReader(open(hand_path, encoding="utf-8")))
     per = defaultdict(lambda: {"errors": [], "errors_accepted": [], "missed": 0, "hand": 0})
     for r in rows:
-        key = (r["limb"], r["event"])
+        key = (CODES.get(r["limb"], r["limb"]), r["event"])
         s = per[key]
         s["hand"] += 1
         cands = det.get(key, {})
