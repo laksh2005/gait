@@ -12,3 +12,28 @@ __pycache__/
 node_modules/
 frontend/dist/
 *.db
+
+# more video / archive formats and the Colab download
+*.avi
+*.mkv
+*.webm
+*.m4v
+*.zip
+
+# secrets variants (the placeholder .env.example stays tracked)
+.env.*
+!.env.example
+
+# logs, caches, editor and OS files
+*.log
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local tooling and personal notes
+.claude/
+DEMO_SCRIPT.md
