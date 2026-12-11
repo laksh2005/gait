@@ -1,0 +1,588 @@
+{
+  "analysis_id": "cli_clip_A",
+  "version": 1,
+  "clip_id": "clip_A",
+  "source": {
+    "video": "O6fw4vmJz7I",
+    "from_s": 60.0,
+    "to_s": 63.7,
+    "pose_model": "superanimal_quadruped hrnet_w32",
+    "pose_model_licence": "SuperAnimal-Quadruped weights: academic/non-commercial use only (DeepLabCut model card)",
+    "detector": "fasterrcnn_resnet50_fpn_v2",
+    "deeplabcut_version": "3.0.3",
+    "inference": "Colab GPU, imported as CSV"
+  },
+  "video": {
+    "fps": 30.0,
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 3.7
+  },
+  "params": {
+    "min_likelihood": 0.6,
+    "max_gap_s": 0.1,
+    "median_window_s": 0.1,
+    "lowpass_hz": 6.0,
+    "contact_speed_bl_per_s": 0.6,
+    "min_stance_s": 0.1,
+    "min_swing_s": 0.1,
+    "min_cycle_s": 0.3,
+    "max_cycle_s": 2.0,
+    "max_interp_fraction": 0.2,
+    "marker_jump_bl_per_frame": 0.35,
+    "paw_merge_bl": 0.06,
+    "outlier_mad_k": 3.5,
+    "edge_margin_px": 8.0,
+    "side_view_min_fraction": 0.6,
+    "side_view_min_ratio": 0.9,
+    "min_accepted_cycles": 2,
+    "camera_min_inliers": 15,
+    "max_gap_frames": 3,
+    "median_window_frames": 3,
+    "lowpass_hz_used": 6.0,
+    "min_stance_frames": 3,
+    "min_swing_frames": 3,
+    "contact_speed_px_per_frame": 9.63,
+    "contact_speed_px_per_frame_note": "derived: contact_speed_bl_per_s x median body length (px, ground frame) / fps",
+    "body_length_px": 481.7
+  },
+  "camera_motion": {
+    "method": "background feature tracking (Lucas-Kanade + RANSAC similarity transform), dog masked, ground band first",
+    "median_abs_dx_px_per_frame": 28.06,
+    "median_abs_dy_px_per_frame": 1.86,
+    "median_scale_change_per_frame": 0.0002,
+    "median_inliers": 488,
+    "frames_unreliable": 0,
+    "frames_full_frame_fallback": 0
+  },
+  "landmark_map": [
+    {
+      "paper": "eye",
+      "source": "left_eye / right_eye",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "nose",
+      "source": "nose",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "neck base",
+      "source": "neck_base",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "tail base",
+      "source": "tail_base",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "phalanges",
+      "source": "<limb>_paw",
+      "status": "approximate",
+      "note": "paw centre, not a phalanx; used for foot events"
+    },
+    {
+      "paper": "carpal",
+      "source": "front_<side>_knee",
+      "status": "approximate",
+      "note": "SuperAnimal 'front knee' sits on the carpus (wrist), as in horse terminology"
+    },
+    {
+      "paper": "tarsal",
+      "source": "back_<side>_knee",
+      "status": "approximate",
+      "note": "SuperAnimal 'back knee' sits near the hock (tarsus) in side view, not the stifle"
+    },
+    {
+      "paper": "shoulder",
+      "source": "front_<side>_thai",
+      "status": "approximate",
+      "note": "'thai' (thigh) point is on the upper forelimb, between shoulder and elbow"
+    },
+    {
+      "paper": "hip",
+      "source": "back_<side>_thai",
+      "status": "approximate",
+      "note": "'thai' point is on the upper hind limb, below the hip joint"
+    },
+    {
+      "paper": "elbow",
+      "source": null,
+      "status": "missing",
+      "note": "no elbow keypoint"
+    },
+    {
+      "paper": "stifle",
+      "source": null,
+      "status": "missing",
+      "note": "no stifle keypoint"
+    },
+    {
+      "paper": "metacarpal",
+      "source": null,
+      "status": "missing",
+      "note": "no metacarpal keypoint"
+    },
+    {
+      "paper": "metatarsal",
+      "source": null,
+      "status": "missing",
+      "note": "no metatarsal keypoint"
+    }
+  ],
+  "segment": {
+    "start_s": 0.0,
+    "end_s": 3.7,
+    "side_view_fraction": 1.0
+  },
+  "verdict": {
+    "status": "usable",
+    "reasons": []
+  },
+  "cycles": [
+    {
+      "cycle_id": "FL-1",
+      "limb": "front_left",
+      "strike_s": 0.233,
+      "off_s": 0.667,
+      "next_strike_s": 1.067,
+      "stance_s": 0.433,
+      "swing_s": 0.4,
+      "cycle_s": 0.833,
+      "duty_factor": 0.52,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        7,
+        20,
+        32
+      ],
+      "joints": {
+        "carpal_rom_deg": null,
+        "carpal_unavailable_reason": "front_left_knee likelihood below 0.6 in 10 of 26 frames",
+        "elbow_rom_deg": null,
+        "elbow_unavailable_reason": "the pose model has no elbow landmark",
+        "shoulder_rom_deg": null,
+        "shoulder_unavailable_reason": "the pose model has no shoulder-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FL-2",
+      "limb": "front_left",
+      "strike_s": 1.067,
+      "off_s": 1.6,
+      "next_strike_s": 2.0,
+      "stance_s": 0.533,
+      "swing_s": 0.4,
+      "cycle_s": 0.933,
+      "duty_factor": 0.571,
+      "accepted": false,
+      "reject_reason": "outlier",
+      "frames": [
+        32,
+        48,
+        60
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FL-3",
+      "limb": "front_left",
+      "strike_s": 2.0,
+      "off_s": 2.467,
+      "next_strike_s": 2.833,
+      "stance_s": 0.467,
+      "swing_s": 0.367,
+      "cycle_s": 0.833,
+      "duty_factor": 0.56,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        60,
+        74,
+        85
+      ],
+      "joints": {
+        "carpal_rom_deg": null,
+        "carpal_unavailable_reason": "front_left_knee likelihood below 0.6 in 8 of 26 frames",
+        "elbow_rom_deg": null,
+        "elbow_unavailable_reason": "the pose model has no elbow landmark",
+        "shoulder_rom_deg": null,
+        "shoulder_unavailable_reason": "the pose model has no shoulder-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FL-4",
+      "limb": "front_left",
+      "strike_s": 2.833,
+      "off_s": 3.267,
+      "next_strike_s": 3.633,
+      "stance_s": 0.433,
+      "swing_s": 0.367,
+      "cycle_s": 0.8,
+      "duty_factor": 0.542,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        85,
+        98,
+        109
+      ],
+      "joints": {
+        "carpal_rom_deg": null,
+        "carpal_unavailable_reason": "front_left_knee likelihood below 0.6 in 5 of 25 frames",
+        "elbow_rom_deg": null,
+        "elbow_unavailable_reason": "the pose model has no elbow landmark",
+        "shoulder_rom_deg": null,
+        "shoulder_unavailable_reason": "the pose model has no shoulder-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FR-1",
+      "limb": "front_right",
+      "strike_s": 0.033,
+      "off_s": 0.233,
+      "next_strike_s": 0.633,
+      "stance_s": 0.2,
+      "swing_s": 0.4,
+      "cycle_s": 0.6,
+      "duty_factor": 0.333,
+      "accepted": false,
+      "reject_reason": "marker_switch",
+      "frames": [
+        1,
+        7,
+        19
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FR-2",
+      "limb": "front_right",
+      "strike_s": 0.633,
+      "off_s": 1.133,
+      "next_strike_s": 1.533,
+      "stance_s": 0.5,
+      "swing_s": 0.4,
+      "cycle_s": 0.9,
+      "duty_factor": 0.556,
+      "accepted": false,
+      "reject_reason": "marker_switch",
+      "frames": [
+        19,
+        34,
+        46
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FR-3",
+      "limb": "front_right",
+      "strike_s": 1.533,
+      "off_s": 2.067,
+      "next_strike_s": 2.433,
+      "stance_s": 0.533,
+      "swing_s": 0.367,
+      "cycle_s": 0.9,
+      "duty_factor": 0.593,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        46,
+        62,
+        73
+      ],
+      "joints": {
+        "carpal_rom_deg": null,
+        "carpal_unavailable_reason": "front_right_knee likelihood below 0.6 in 6 of 28 frames",
+        "elbow_rom_deg": null,
+        "elbow_unavailable_reason": "the pose model has no elbow landmark",
+        "shoulder_rom_deg": null,
+        "shoulder_unavailable_reason": "the pose model has no shoulder-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "FR-4",
+      "limb": "front_right",
+      "strike_s": 2.433,
+      "off_s": 2.633,
+      "next_strike_s": 3.233,
+      "stance_s": 0.2,
+      "swing_s": 0.6,
+      "cycle_s": 0.8,
+      "duty_factor": 0.25,
+      "accepted": false,
+      "reject_reason": "marker_switch",
+      "frames": [
+        73,
+        79,
+        97
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BL-1",
+      "limb": "back_left",
+      "strike_s": 0.133,
+      "off_s": 0.4,
+      "next_strike_s": 0.933,
+      "stance_s": 0.267,
+      "swing_s": 0.533,
+      "cycle_s": 0.8,
+      "duty_factor": 0.333,
+      "accepted": false,
+      "reject_reason": "out_of_frame",
+      "frames": [
+        4,
+        12,
+        28
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BL-2",
+      "limb": "back_left",
+      "strike_s": 0.933,
+      "off_s": 1.3,
+      "next_strike_s": 1.9,
+      "stance_s": 0.367,
+      "swing_s": 0.6,
+      "cycle_s": 0.967,
+      "duty_factor": 0.379,
+      "accepted": false,
+      "reject_reason": "out_of_frame",
+      "frames": [
+        28,
+        39,
+        57
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BL-3",
+      "limb": "back_left",
+      "strike_s": 1.9,
+      "off_s": 2.333,
+      "next_strike_s": 2.733,
+      "stance_s": 0.433,
+      "swing_s": 0.4,
+      "cycle_s": 0.833,
+      "duty_factor": 0.52,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        57,
+        70,
+        82
+      ],
+      "joints": {
+        "tarsal_rom_deg": 45.9,
+        "tarsal_unavailable_reason": null,
+        "stifle_rom_deg": null,
+        "stifle_unavailable_reason": "the pose model has no stifle landmark",
+        "hip_rom_deg": null,
+        "hip_unavailable_reason": "the pose model has no hip-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BL-4",
+      "limb": "back_left",
+      "strike_s": 2.733,
+      "off_s": 3.1,
+      "next_strike_s": 3.567,
+      "stance_s": 0.367,
+      "swing_s": 0.467,
+      "cycle_s": 0.833,
+      "duty_factor": 0.44,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        82,
+        93,
+        107
+      ],
+      "joints": {
+        "tarsal_rom_deg": 53.2,
+        "tarsal_unavailable_reason": null,
+        "stifle_rom_deg": null,
+        "stifle_unavailable_reason": "the pose model has no stifle landmark",
+        "hip_rom_deg": null,
+        "hip_unavailable_reason": "the pose model has no hip-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BR-1",
+      "limb": "back_right",
+      "strike_s": 0.533,
+      "off_s": 0.9,
+      "next_strike_s": 1.433,
+      "stance_s": 0.367,
+      "swing_s": 0.533,
+      "cycle_s": 0.9,
+      "duty_factor": 0.407,
+      "accepted": false,
+      "reject_reason": "out_of_frame",
+      "frames": [
+        16,
+        27,
+        43
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BR-2",
+      "limb": "back_right",
+      "strike_s": 1.433,
+      "off_s": 1.633,
+      "next_strike_s": 2.333,
+      "stance_s": 0.2,
+      "swing_s": 0.7,
+      "cycle_s": 0.9,
+      "duty_factor": 0.222,
+      "accepted": false,
+      "reject_reason": "out_of_frame",
+      "frames": [
+        43,
+        49,
+        70
+      ],
+      "joints": {},
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    },
+    {
+      "cycle_id": "BR-3",
+      "limb": "back_right",
+      "strike_s": 2.333,
+      "off_s": 2.733,
+      "next_strike_s": 3.133,
+      "stance_s": 0.4,
+      "swing_s": 0.4,
+      "cycle_s": 0.8,
+      "duty_factor": 0.5,
+      "accepted": true,
+      "reject_reason": null,
+      "frames": [
+        70,
+        82,
+        94
+      ],
+      "joints": {
+        "tarsal_rom_deg": null,
+        "tarsal_unavailable_reason": "back_right_thai likelihood below 0.6 in 1 of 25 frames",
+        "stifle_rom_deg": null,
+        "stifle_unavailable_reason": "the pose model has no stifle landmark",
+        "hip_rom_deg": null,
+        "hip_unavailable_reason": "the pose model has no hip-joint landmark"
+      },
+      "review": {
+        "decision": null,
+        "reason": null,
+        "by": null,
+        "at": null
+      }
+    }
+  ],
+  "totals": {
+    "cycles_found": 15,
+    "accepted": 7,
+    "rejected": 8,
+    "rejected_by_reason": {
+      "outlier": 1,
+      "marker_switch": 3,
+      "out_of_frame": 4
+    }
+  },
+  "timings_s": {
+    "clean_s": 0.019,
+    "camera_s": 7.644,
+    "events_metrics_s": 0.055
+  }
+}

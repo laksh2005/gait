@@ -1,0 +1,162 @@
+{
+  "analysis_id": "cli_clip_C",
+  "version": 1,
+  "clip_id": "clip_C",
+  "source": {
+    "video": "O6fw4vmJz7I",
+    "from_s": 76.7,
+    "to_s": 79.7,
+    "pose_model": "superanimal_quadruped hrnet_w32",
+    "pose_model_licence": "SuperAnimal-Quadruped weights: academic/non-commercial use only (DeepLabCut model card)",
+    "detector": "fasterrcnn_resnet50_fpn_v2",
+    "deeplabcut_version": "3.0.3",
+    "inference": "Colab GPU, imported as CSV"
+  },
+  "video": {
+    "fps": 30.0,
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 3.0
+  },
+  "params": {
+    "min_likelihood": 0.6,
+    "max_gap_s": 0.1,
+    "median_window_s": 0.1,
+    "lowpass_hz": 6.0,
+    "contact_speed_bl_per_s": 0.6,
+    "min_stance_s": 0.1,
+    "min_swing_s": 0.1,
+    "min_cycle_s": 0.3,
+    "max_cycle_s": 2.0,
+    "max_interp_fraction": 0.2,
+    "marker_jump_bl_per_frame": 0.35,
+    "paw_merge_bl": 0.06,
+    "outlier_mad_k": 3.5,
+    "edge_margin_px": 8.0,
+    "side_view_min_fraction": 0.6,
+    "side_view_min_ratio": 0.9,
+    "min_accepted_cycles": 2,
+    "camera_min_inliers": 15,
+    "max_gap_frames": 3,
+    "median_window_frames": 3,
+    "lowpass_hz_used": 6.0,
+    "min_stance_frames": 3,
+    "min_swing_frames": 3,
+    "contact_speed_px_per_frame": 5.37,
+    "contact_speed_px_per_frame_note": "derived: contact_speed_bl_per_s x median body length (px, ground frame) / fps",
+    "body_length_px": 268.6
+  },
+  "camera_motion": {
+    "method": "background feature tracking (Lucas-Kanade + RANSAC similarity transform), dog masked, ground band first",
+    "median_abs_dx_px_per_frame": 25.43,
+    "median_abs_dy_px_per_frame": 2.97,
+    "median_scale_change_per_frame": 0.0002,
+    "median_inliers": 475,
+    "frames_unreliable": 0,
+    "frames_full_frame_fallback": 0
+  },
+  "landmark_map": [
+    {
+      "paper": "eye",
+      "source": "left_eye / right_eye",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "nose",
+      "source": "nose",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "neck base",
+      "source": "neck_base",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "tail base",
+      "source": "tail_base",
+      "status": "mapped",
+      "note": null
+    },
+    {
+      "paper": "phalanges",
+      "source": "<limb>_paw",
+      "status": "approximate",
+      "note": "paw centre, not a phalanx; used for foot events"
+    },
+    {
+      "paper": "carpal",
+      "source": "front_<side>_knee",
+      "status": "approximate",
+      "note": "SuperAnimal 'front knee' sits on the carpus (wrist), as in horse terminology"
+    },
+    {
+      "paper": "tarsal",
+      "source": "back_<side>_knee",
+      "status": "approximate",
+      "note": "SuperAnimal 'back knee' sits near the hock (tarsus) in side view, not the stifle"
+    },
+    {
+      "paper": "shoulder",
+      "source": "front_<side>_thai",
+      "status": "approximate",
+      "note": "'thai' (thigh) point is on the upper forelimb, between shoulder and elbow"
+    },
+    {
+      "paper": "hip",
+      "source": "back_<side>_thai",
+      "status": "approximate",
+      "note": "'thai' point is on the upper hind limb, below the hip joint"
+    },
+    {
+      "paper": "elbow",
+      "source": null,
+      "status": "missing",
+      "note": "no elbow keypoint"
+    },
+    {
+      "paper": "stifle",
+      "source": null,
+      "status": "missing",
+      "note": "no stifle keypoint"
+    },
+    {
+      "paper": "metacarpal",
+      "source": null,
+      "status": "missing",
+      "note": "no metacarpal keypoint"
+    },
+    {
+      "paper": "metatarsal",
+      "source": null,
+      "status": "missing",
+      "note": "no metatarsal keypoint"
+    }
+  ],
+  "segment": {
+    "start_s": 1.467,
+    "end_s": 1.833,
+    "side_view_fraction": 1.0
+  },
+  "verdict": {
+    "status": "needs_clearer_recording",
+    "reasons": [
+      "dog_not_tracked",
+      "too_few_reliable_cycles"
+    ]
+  },
+  "cycles": [],
+  "totals": {
+    "cycles_found": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "rejected_by_reason": {}
+  },
+  "timings_s": {
+    "clean_s": 0.013,
+    "camera_s": 4.578,
+    "events_metrics_s": 0.03
+  }
+}
