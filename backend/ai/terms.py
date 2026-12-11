@@ -47,7 +47,7 @@ QUESTION_TOPICS = {
         r"exercises?", r"\d*\s?mg", r"\d*\s?ml", r"give (him|her|it)", r"dawa(i|ai)?", r"ilaa?j", r"दवा(ई)?", r"इलाज",
     ],
     "comparison": [
-        r"other dogs?", r"most dogs", r"average dog", r"typical", r"breed", r"compared? (to|with)",
+        r"other (dogs?|huskies|puppies|pups|breeds|animals|\w+ (his|her|its) age)\b", r"most dogs", r"average dog", r"for (his|her|its) age", r"typical", r"breed", r"compared? (to|with)",
         r"better", r"worse", r"improv\w*", r"last (week|month|year|time)", r"before", r"earlier", r"progress",
     ],
     "distance": [

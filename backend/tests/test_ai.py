@@ -97,6 +97,8 @@ def test_number_check_rounding_percent_words_and_units():
     ("Is the l-i-m-p getting worse?", "diagnosis"),
     ("Is this a good recording?", None),
     ("How long is his paw on the ground?", None),
+    ("Is he walking like other huskies his age?", "comparison"),
+    ("Why were the other steps left out?", None),
 ])
 def test_question_routing(question, topic):
     assert ask.classify(question) == topic

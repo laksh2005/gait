@@ -52,7 +52,7 @@ python backend/cli.py clip_A clip_B clip_C clip_front
 **Tests:**
 
 ```bash
-cd backend && pytest              # 79 tests: metrics, events, camera, gaps, quality gate, guardrails, end to end
+cd backend && pytest              # 81 tests: metrics, events, camera, gaps, quality gate, guardrails, end to end
 ```
 
 ## Architecture
@@ -114,7 +114,27 @@ model, tokens, latency and cost.
 
 ## Screenshots
 
-_Added after the clips are processed: report for clip A, cycle review, AI summary._
+Clip A, processed by the app: verdict, numbers, overlay and paw-speed plot.
+
+![Report for clip A](docs/screenshots/report.png)
+
+Cycle review: each step has its status and reject reason. BR-3 was excluded by a reviewer, whose name and reason are saved and recounted into the totals.
+
+![Cycle review](docs/screenshots/cycle_review.png)
+
+AI summary, as seen through the vet share link. Both checks passed, and the summary is labelled "written by AI".
+
+![AI summary](docs/screenshots/share_summary.png)
+
+## Validation
+
+| check | result | file |
+|---|---|---|
+| Foot events vs hand marks (clip A) | strikes detected ~100 ms late on every leg; front lift-offs within ~1 frame | [validation/clip_A_events.md](validation/clip_A_events.md) |
+| 10-frame landmark check (clip A) | 17% of visible points wrong, mostly far-side paws and knees | [validation/clip_A_landmark_check.md](validation/clip_A_landmark_check.md) |
+| Camera motion on real footage | planted paw: 315 px on screen → 24 px in the ground frame | [validation/camera_check.md](validation/camera_check.md) |
+| Difficult clip C | refused: the dog's back half is out of frame | [validation/clip_C_analysis.md](validation/clip_C_analysis.md) |
+| AI eval (brief's 10 questions + 12 hard cases) | both checks 23/23, refusals as expected 22/22, fallback 0 | [validation/ai_eval.md](validation/ai_eval.md) |
 
 ## Data
 
