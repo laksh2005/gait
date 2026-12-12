@@ -24,8 +24,8 @@ export default function App() {
     <div className="col">
       <header className="top">
         {shared
-          ? <span className="brand"><h1>omelo</h1><span>gait report · shared</span></span>
-          : <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }}><h1>omelo</h1><span>gait</span></a>}
+          ? <span className="brand"><h1>gait</h1><span>report · shared</span></span>
+          : <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }}><h1>gait</h1></a>}
         <ThemeToggle />
       </header>
       {page === "a" && arg ? <Report id={arg} key={arg} />
