@@ -29,11 +29,11 @@ python scripts/get_clips.py       # data/clips/clip_A.mp4, clip_B, clip_C, clip_
 #    open colab/pose_superanimal.ipynb in Colab, Runtime -> T4 GPU, Run all, upload the clips from data/clips/,
 #    then unzip the downloaded landmarks.zip into data/  (gives data/landmarks/clip_A.csv, ...)
 
-# 4. run the API (terminal 1)
+# 4. run the API (terminal 1, from the repo root)
 cd backend
 uvicorn app.main:app --port 8000
 
-# 5. run the web app (terminal 2)
+# 5. run the web app (terminal 2, from the repo root)
 cd frontend
 npm install
 npm run dev                       # open http://localhost:5173
@@ -57,13 +57,13 @@ cd backend && pytest              # 81 tests: metrics, events, camera, gaps, qua
 
 ## Architecture
 
-The browser uploads a video and its landmark file to a FastAPI backend. The backend checks the upload in plain
-words (preflight), stores it in SQLite and queues a job. A background worker thread runs the gait pipeline:
-clean landmarks → estimate camera motion from the ground → paw speed over the ground → foot events → cycles → quality
-gate → metrics. It stores the result as an immutable version. The React report reads versions, applies reviewer
-decisions on read, and asks the AI layer for a summary or answers. The AI layer sees only a small facts set and checks
-every number and word before anything is shown. Pose inference is behind an adapter (`backend/gait/pose.py`): today
-it reads SuperAnimal-Quadruped output from Colab, and another model only has to produce the same rows.
+The browser uploads a video and its landmark file to a FastAPI backend, which checks the upload in plain words
+(preflight), stores it in SQLite and queues a job. A background worker runs the gait pipeline (clean landmarks →
+camera motion from the ground → paw speed over the ground → foot events and cycles → quality gate → metrics) and
+saves the result as an immutable version. The React report reads versions, applies reviewer decisions on read, and
+asks the AI layer for a summary or answers, which only sees a small facts set and has every number and word checked
+in code. Pose inference sits behind an adapter (`backend/gait/pose.py`): today it reads SuperAnimal-Quadruped output
+from Colab, and another model only has to produce the same rows.
 
 ```
 backend/
