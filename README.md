@@ -1,4 +1,4 @@
-# omelo · canine gait analysis
+# canine gait analysis
 
 A web app and backend that take a short side-view phone video of a dog walking and produce an honest, measured
 movement report: foot events and step cycles per leg, timed the way Gill et al. (2025) do, behind a quality gate that
@@ -142,10 +142,3 @@ AI summary, as seen through the vet share link. Both checks passed, and the summ
   redistributed. Clips A, B, C are the brief's times. `clip_front` (34.0–38.0 s) is the wolfdog walking towards the
   camera, used to show that a non-side view is refused.
 - No other videos were used.
-
-## Credits
-
-- Pose model: DeepLabCut SuperAnimal-Quadruped (`hrnet_w32`, Ye et al. 2024). Weights for academic, non-commercial use only.
-- Method: Gill et al. (2025), *Gait tracking in dogs using DeepLabCut*, Applied Animal Behaviour Science 292, 106769.
-- Visual style after [laksh1.me](https://laksh1.me). Theme toggle effect after [Skiper UI](https://skiper-ui.com/v1/skiper26)
-  (skiper26, adapted from rudrodip/theme-toggle-effect).
