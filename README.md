@@ -5,7 +5,7 @@ movement report: foot events and step cycles per leg, timed the way Gill et al. 
 rejects what it cannot measure. An AI summary explains the result in plain words, and its guardrails (numbers and
 language) are enforced in code.
 
-- **Demo recording:** https://youtu.be/3hV_2jUI5kI
+- **Demo recording:** https://www.youtube.com/watch?v=3hV_2jUI5kI
 - **How data flows:** [WORKFLOW.md](WORKFLOW.md) (diagrams)
 - **Why it is built this way:** [ENGINEERING_NOTE.md](ENGINEERING_NOTE.md)
 - **Results for clips A, B, C:** [results/](results/)
