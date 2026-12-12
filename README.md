@@ -9,6 +9,7 @@ language) are enforced in code.
 - **How data flows:** [WORKFLOW.md](WORKFLOW.md) (diagrams)
 - **Why it is built this way:** [ENGINEERING_NOTE.md](ENGINEERING_NOTE.md)
 - **Results for clips A, B, C:** [results/](results/)
+- **Round 2 (vet parameters, left vs right):** [ROUND2_NOTE.md](ROUND2_NOTE.md)
 
 ## Setup
 
@@ -52,7 +53,7 @@ python backend/cli.py clip_A clip_B clip_C clip_front
 **Tests:**
 
 ```bash
-cd backend && pytest              # 81 tests: metrics, events, camera, gaps, quality gate, guardrails, end to end
+cd backend && pytest              # 86 tests: metrics, events, camera, gaps, quality gate, left-right comparison, guardrails, end to end
 ```
 
 ## Architecture

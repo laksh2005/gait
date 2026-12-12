@@ -154,9 +154,278 @@
     "rejected": 0,
     "rejected_by_reason": {}
   },
+  "comparison": {
+    "method": "accepted cycles only; value = mean, margin = max(t(0.975, n-1) x SD / sqrt(n), measurement floor); null below 3 strides; a left-right difference is flagged only when |difference| > margin",
+    "measurement_floor": {
+      "event_timing_s": 0.067,
+      "paw_position_bl": 0.1
+    },
+    "cadence_strides_per_min": {
+      "value": null,
+      "margin": null,
+      "n": 0,
+      "reason": "only 0 measured strides, need 3"
+    },
+    "speed_bl_per_s": {
+      "value": null,
+      "margin": null,
+      "n": 0,
+      "reason": "only 0 measured strides, need 3"
+    },
+    "per_limb": {
+      "front_left": {
+        "cycle_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stance_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "swing_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "duty_factor": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_length_bl": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_cv": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        }
+      },
+      "front_right": {
+        "cycle_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stance_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "swing_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "duty_factor": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_length_bl": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_cv": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        }
+      },
+      "back_left": {
+        "cycle_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stance_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "swing_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "duty_factor": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_length_bl": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_cv": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        }
+      },
+      "back_right": {
+        "cycle_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stance_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "swing_s": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "duty_factor": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_length_bl": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        },
+        "stride_cv": {
+          "value": null,
+          "margin": null,
+          "n": 0,
+          "reason": "only 0 measured strides, need 3"
+        }
+      }
+    },
+    "left_right": [
+      {
+        "pair": "front",
+        "metric": "stance_s",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "front",
+        "metric": "swing_s",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "front",
+        "metric": "duty_factor",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "front",
+        "metric": "stride_length_bl",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "hind",
+        "metric": "stance_s",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "hind",
+        "metric": "swing_s",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "hind",
+        "metric": "duty_factor",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      },
+      {
+        "pair": "hind",
+        "metric": "stride_length_bl",
+        "left": null,
+        "right": null,
+        "difference": null,
+        "margin": null,
+        "flag": false,
+        "reason": "only 0 measured strides, need 3"
+      }
+    ],
+    "limb_phase": {
+      "front": {
+        "value": null,
+        "margin": null,
+        "n": 0,
+        "reason": "only 0 strides with both paws measured, need 3"
+      },
+      "hind": {
+        "value": null,
+        "margin": null,
+        "n": 0,
+        "reason": "only 0 strides with both paws measured, need 3"
+      }
+    }
+  },
   "timings_s": {
-    "clean_s": 0.021,
-    "camera_s": 6.262,
-    "events_metrics_s": 0.046
+    "clean_s": 0.018,
+    "camera_s": 9.201,
+    "events_metrics_s": 0.063
   }
 }

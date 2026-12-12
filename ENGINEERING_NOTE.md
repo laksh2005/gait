@@ -79,7 +79,7 @@ Gill et al. (2025) is a method blueprint, not a validated clinical tool. The met
   - **Evasions are caught by:** spelled-out words (l-i-m-p) are folded back together before matching.
 - **Failure path:** a failed check regenerates once, then falls back to a deterministic template. Unchecked text is never shown.
 - **Questions** about diagnosis, treatment, comparison or distance are refused in code **before** the LLM is called, with the vet share link.
-- **Tests:** 81 in total, including 24 routing cases and attack cases.
+- **Tests:** 86 in total, including 24 routing cases and attack cases.
 - **Eval:** in `validation/ai_eval.md`. It caught one comparison question ("like other huskies his age") that reached the LLM; the pattern was fixed and a test added.
 
 ## 7. Trade-offs, and what I would do next

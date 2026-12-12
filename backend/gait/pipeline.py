@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from . import camera, events, metrics, quality
+from . import camera, compare, events, metrics, quality
 from .clean import INTERP, LOW, OK, clean_track, longest_run, smooth
 from .landmarks import JOINTS, LANDMARK_MAP, LIMB_CODE, LIMBS, UNAVAILABLE_JOINTS, limb_point, paw
 from .params import Params, derive, to_dict
@@ -103,6 +103,8 @@ def run(rows: list[dict], frames, video: dict, params: Params) -> tuple[dict, di
             reason = quality.review_cycle(s, nx, ctx, params, fps)
             cyc = {"cycle_id": f"{LIMB_CODE[limb]}-{i}", "limb": limb, **metrics.cycle_metrics(s, o, nx, fps),
                    "accepted": reason is None, "reject_reason": reason,
+                   # paw travel over one stride in the ground frame, in body lengths (no cm)
+                   "stride_length_bl": round(float(np.linalg.norm(world[paw(limb)][nx] - world[paw(limb)][s])) / bl, 3),
                    "frames": [s, o, nx]}
             cycles.append(cyc)
     quality.mark_outliers(cycles, params.outlier_mad_k)
@@ -131,6 +133,7 @@ def run(rows: list[dict], frames, video: dict, params: Params) -> tuple[dict, di
         "verdict": v,
         "cycles": cycles,
         "totals": totals(cycles),
+        "comparison": compare.compare([c for c in cycles if is_accepted(c)], fps),
         "timings_s": {k: round(x, 3) for k, x in timings.items()},
     }
     tracks = _tracks(arrays, clean, speed, contact, cam, (w0, w1), params)
@@ -215,6 +218,7 @@ def with_reviews(result: dict, reviews: list[dict]) -> dict:
         if r:
             c["review"] = {"decision": r["decision"], "reason": r["reason"], "by": r["by_name"], "at": r["at"]}
     out["totals"] = totals(out["cycles"])
+    out["comparison"] = compare.compare([c for c in out["cycles"] if is_accepted(c)], result["video"]["fps"])
     reasons = [r for r in result["verdict"]["reasons"] if r != "too_few_reliable_cycles"]
     if out["cycles"] and out["totals"]["accepted"] < result["params"]["min_accepted_cycles"]:
         reasons.append("too_few_reliable_cycles")

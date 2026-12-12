@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { LIMBS, LIMB_LABEL, fmt, isAccepted, reason } from "../labels.js";
+import Comparison from "./Comparison.jsx";
 import CycleTable from "./CycleTable.jsx";
 import SpeedPlot from "./SpeedPlot.jsx";
 import { AskBox, SummaryCard } from "./Summary.jsx";
@@ -76,6 +77,13 @@ export default function ReportView({ analysis: a, tracks, videoSrc, readOnly, su
         </div>
         <CycleTable cycles={a.cycles} onSeek={seekTime} onReview={onReview} readOnly={readOnly} />
       </section>
+
+      {usable && a.comparison && (
+        <section className="enter">
+          <h2>left vs right, stride vs stride</h2>
+          <Comparison c={a.comparison} />
+        </section>
+      )}
 
       {children}
 

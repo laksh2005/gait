@@ -19,7 +19,7 @@ from gait.pose import CsvPoseAdapter  # noqa: E402
 from get_clips import CLIPS, VIDEO_ID  # noqa: E402
 
 CSV_FIELDS = ["cycle_id", "limb", "strike_s", "off_s", "next_strike_s", "stance_s", "swing_s", "cycle_s",
-              "duty_factor", "accepted", "reject_reason", "joints"]
+              "duty_factor", "stride_length_bl", "accepted", "reject_reason", "joints"]
 
 
 def run_clip(clip: str, params: dict) -> dict:
